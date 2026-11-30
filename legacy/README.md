@@ -1,4 +1,4 @@
-# Legacy notebooks (MuPT 0.1.3a1)
+# Legacy notebooks (pre-refactor MuPT)
 
 These notebooks use MuPT's pre-refactor API and the old built-in AA-DPD builder. Run them in [`conda-envs/legacy.yml`](../conda-envs/legacy.yml).
 They are kept unchanged here while the team decides, for each one, whether to port it, fold it into a workflow, or retire it.

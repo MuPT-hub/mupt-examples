@@ -2,7 +2,7 @@
 
 Example notebooks for [MuPT](https://github.com/MuPT-hub/mupt), the multiscale polymer toolkit.
 
-> These notebooks use MuPT's **refactored API**, which is still in review on the [MuPT PR stack](https://github.com/MuPT-hub/mupt/pulls) (#141 through #166). Environments pin the top branch of that stack until it is released. Notebooks for the previous release (0.1.3a1) are in [`legacy/`](./legacy).
+> These notebooks use MuPT's **refactored API**, which is still in review on the [MuPT PR stack](https://github.com/MuPT-hub/mupt/pulls) (#141 through #166). Environments pin the top branch of that stack until it is released. Notebooks for the pre-refactor API are in [`legacy/`](./legacy).
 
 ## Installation
 
@@ -106,7 +106,7 @@ Status is against the refactored API. "Docs" is the proposed [Diátaxis](https:/
 
 Planned: analysis examples moving over from [mupt-analysis](https://github.com/MuPT-hub/mupt-analysis) ([#22](https://github.com/MuPT-hub/mupt-examples/issues/22)).
 
-### Legacy (MuPT 0.1.3a1)
+### Legacy (pre-refactor MuPT)
 
 Kept unchanged while we decide where each one belongs; see [`legacy/README.md`](./legacy/README.md). Not part of the docs site for now.
 
