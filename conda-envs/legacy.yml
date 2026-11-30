@@ -7,6 +7,7 @@ dependencies:
   - pip
   - jupyterlab
   - ipykernel
+  - ipympl
 
   # Core scientific Python
   - numpy
@@ -38,6 +39,8 @@ dependencies:
   - mdanalysis
   - nglview
 
-  # legacy/ notebooks use the pre-refactor API, so this stays on the 0.1.3a1 release.
+  # legacy/ notebooks were written against MuPT main before the refactor (they use e.g.
+  # visualize_topology, which the 0.1.3a1 tag doesn't have); pinned to that commit so they
+  # keep working after the refactor merges into main.
   - pip:
-      - git+https://github.com/MuPT-hub/mupt.git@0.1.3a1
+      - git+https://github.com/MuPT-hub/mupt.git@940ce4a815a691260198afc4bc6f7fc049295ed1
