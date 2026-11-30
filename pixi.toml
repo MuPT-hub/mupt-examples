@@ -4,14 +4,14 @@
 #   pixi run lab                         # JupyterLab with everything (default environment)
 #   pixi run -e workflows-hoomd5 lab     # JupyterLab with HOOMD 5.2 instead of the latest HOOMD
 #   pixi run -e workflows install-kernel # register an environment as a Jupyter kernel (VS Code, existing JupyterLab)
-#   pixi run test                        # notebook tests run by MuPT's CI
-#   pixi run test-workflows              # workflow notebook tests
+#   pixi run test                        # all notebook tests, each group in its own environment
+#   pixi run test-workflows              # workflow notebook tests only
 #
 # Platforms: Linux (incl. WSL) and macOS on Apple silicon; GPU environments are Linux-only.
 # Needs pixi >= 0.84 (`pixi self-update`).
 #
 # Environments: default (everything), representation, workflows, workflows-hoomd5,
-# workflows-hoomd5-gpu-cuda11, workflows-hoomd5-gpu-cuda12, legacy (MuPT 0.1.3a1, for legacy/)
+# workflows-hoomd5-gpu-cuda11, workflows-hoomd5-gpu-cuda12, legacy (pre-refactor MuPT, for legacy/)
 
 [workspace]
 name = "mupt-examples"
@@ -51,8 +51,14 @@ mupt = { git = "https://github.com/MuPT-hub/mupt.git", branch = "interfaces-mbui
 [tasks]
 lab = { cmd = "jupyter lab", description = "Start JupyterLab in this environment" }
 install-kernel = { cmd = "python -m ipykernel install --user --name mupt-examples-$PIXI_ENVIRONMENT_NAME --display-name \"MuPT examples ($PIXI_ENVIRONMENT_NAME)\"", description = "Register this environment as a Jupyter kernel" }
-test = { cmd = "bash notebook_tests_master.sh", description = "Notebook tests run by MuPT's CI" }
-test-workflows = { cmd = "bash notebook_tests.sh", cwd = "workflows", description = "Workflow notebook tests (needs flowerMD + HOOMD)" }
+# Notebook tests: each group runs in the environment it needs (`pixi run test` runs all of them)
+test-workflows = { cmd = "bash notebook_tests.sh", cwd = "workflows", description = "Workflow notebooks (run in default, workflows or workflows-hoomd5*)" }
+test-representation = { cmd = "bash notebook_tests.sh && cd ../interfaces && bash notebook_tests.sh", cwd = "representation", description = "Representation + interfaces notebooks (not yet ported to the refactored API: expected to fail)" }
+test = { depends-on = [
+  { task = "test-workflows", environment = "default" },
+  { task = "test-legacy", environment = "legacy" },
+  { task = "test-representation", environment = "representation" },
+], description = "All notebook tests, each group in its own environment" }
 
 # ---------------------------------------------------------------- features
 
@@ -134,6 +140,7 @@ python = ">=3.12,<3.14"
 pip = "*"
 jupyterlab = "*"
 ipykernel = "*"
+ipympl = "*"
 pytest = "*"
 nbval = "*"
 numpy = "*"
@@ -156,8 +163,17 @@ mdtraj = "*"
 mdanalysis = "*"
 nglview = "*"
 
+# The legacy environment doesn't include the default feature, so it gets its own tasks
+[feature.legacy.tasks]
+lab = { cmd = "jupyter lab", description = "Start JupyterLab in this environment" }
+install-kernel = { cmd = "python -m ipykernel install --user --name mupt-examples-$PIXI_ENVIRONMENT_NAME --display-name \"MuPT examples ($PIXI_ENVIRONMENT_NAME)\"", description = "Register this environment as a Jupyter kernel" }
+test-legacy = { cmd = "bash notebook_tests.sh", cwd = "legacy", description = "Legacy notebooks (pre-refactor MuPT)" }
+
 [feature.legacy.pypi-dependencies]
-mupt = { git = "https://github.com/MuPT-hub/mupt.git", tag = "0.1.3a1" }
+# The legacy notebooks were written against MuPT main before the refactor (they use
+# e.g. visualize_topology, which the 0.1.3a1 tag doesn't have). Pinned to that commit
+# so they keep working after the refactor merges into main.
+mupt = { git = "https://github.com/MuPT-hub/mupt.git", rev = "940ce4a815a691260198afc4bc6f7fc049295ed1" }
 
 # ---------------------------------------------------------------- environments
 

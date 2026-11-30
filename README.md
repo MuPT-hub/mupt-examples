@@ -59,7 +59,7 @@ To use the environment from VS Code or another Jupyter install: `python -m ipyke
 | `representation` | [`representation.yml`](./conda-envs/representation.yml) | `representation/`, `interfaces/` | MuPT, RDKit, plotting |
 | `workflows` | [`workflows.yml`](./conda-envs/workflows.yml) | `workflows/` | + flowerMD, HOOMD, mBuild/GMSO, OpenFF, OpenMM, MDAnalysis |
 | `workflows-hoomd5`, `workflows-hoomd5-gpu-cuda11`, `workflows-hoomd5-gpu-cuda12` | | `workflows/` on HOOMD 5.2 (see below) | as `workflows` |
-| `legacy` | [`legacy.yml`](./conda-envs/legacy.yml) | `legacy/` | MuPT 0.1.3a1 (pre-refactor API) |
+| `legacy` | [`legacy.yml`](./conda-envs/legacy.yml) | `legacy/` | MuPT `main` before the refactor (940ce4a8) |
 
 ### Older GPUs: HOOMD 5.2
 
@@ -72,6 +72,8 @@ The default environments use the latest HOOMD. If your GPU or NVIDIA driver is t
 | no NVIDIA GPU | `pixi run -e workflows-hoomd5 lab` (CPU build) |
 
 GPU builds are Linux-only; WSL supports NVIDIA GPUs, so Windows users can run them there.
+
+**On a cluster:** pixi picks the CUDA version from the machine it runs on. If you install on a login node (CUDA 11.8, say) for GPU nodes that have a newer driver, tell pixi the GPU nodes' version first, e.g. `export CONDA_OVERRIDE_CUDA=12.6`.
 
 ## Index
 
@@ -110,9 +112,15 @@ Kept unchanged while we decide where each one belongs; see [`legacy/README.md`](
 
 ## Testing
 
-`notebook_tests_master.sh` runs the notebooks in `representation/`, `interfaces/` and `legacy/` (MuPT's CI runs this script). Workflow notebooks need flowerMD and HOOMD, so run them separately:
+Each group of notebooks runs in the environment it needs:
 
-```sh
-pixi run test-workflows                       # or, with conda: cd workflows && bash notebook_tests.sh
-pixi run -e workflows-hoomd5 test-workflows   # same notebooks on HOOMD 5.2
-```
+| Command | Notebooks | Environment |
+|---|---|---|
+| `pixi run test` | all of the below, each group in its own environment | (set per task) |
+| `pixi run test-workflows` | `workflows/` | `default` (or `-e workflows`, `-e workflows-hoomd5`, …) |
+| `pixi run -e legacy test-legacy` | `legacy/` | `legacy` (pre-refactor MuPT) |
+| `pixi run -e representation test-representation` | `representation/`, `interfaces/` | `representation`; **expected to fail** until these notebooks are ported to the refactored API |
+
+With conda, run `bash notebook_tests.sh` inside a folder, in the matching environment from `conda-envs/`.
+
+`notebook_tests_master.sh` is the batch MuPT's own CI runs (`representation/`, `interfaces/`, `legacy/`). It leaves out `workflows/` only because MuPT's CI environment doesn't have flowerMD and HOOMD.

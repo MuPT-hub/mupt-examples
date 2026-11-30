@@ -1125,6 +1125,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/interface_meta-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipykernel-7.4.0-pyh4a3486f_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/ipympl-0.10.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipython-9.18.1-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipython_pygments_lexers-1.1.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipywidgets-8.1.9-pyhd8ed1ab_0.conda
@@ -1258,7 +1259,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/widgetsnbextension-4.0.16-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?tag=0.1.3a1#c240fd6a2a13bb0c1dd9864518248ce48ddaa90e
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?rev=940ce4a815a691260198afc4bc6f7fc049295ed1#940ce4a815a691260198afc4bc6f7fc049295ed1
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -1316,6 +1317,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/interface_meta-1.3.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipykernel-7.4.0-pyhdba7688_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/ipympl-0.10.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipython-9.18.1-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipython_pygments_lexers-1.1.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ipywidgets-8.1.9-pyhd8ed1ab_0.conda
@@ -1612,7 +1614,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?tag=0.1.3a1#c240fd6a2a13bb0c1dd9864518248ce48ddaa90e
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?rev=940ce4a815a691260198afc4bc6f7fc049295ed1#940ce4a815a691260198afc4bc6f7fc049295ed1
   representation:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -16525,9 +16527,9 @@ packages:
   - nbsphinx ; extra == 'docs'
   - ipython-pygments-lexers ; extra == 'docs'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/MuPT-hub/mupt.git?tag=0.1.3a1#c240fd6a2a13bb0c1dd9864518248ce48ddaa90e
+- pypi: git+https://github.com/MuPT-hub/mupt.git?rev=940ce4a815a691260198afc4bc6f7fc049295ed1#940ce4a815a691260198afc4bc6f7fc049295ed1
   name: mupt
-  version: 0.1.3a1
+  version: 0.1.3a1.dev0+438.g940ce4a
   requires_dist:
   - rich
   - numpy>=2.0
@@ -16540,10 +16542,18 @@ packages:
   - matplotlib ; extra == 'interactive'
   - jupyterlab ; extra == 'interactive'
   - ipympl ; extra == 'interactive'
+  - pygraphviz ; extra == 'interactive'
   - pytest>=6.1.2 ; extra == 'test'
   - pytest-cov ; extra == 'test'
   - codecov ; extra == 'test'
   - nbval ; extra == 'test'
+  - sphinx ; extra == 'docs'
+  - sphinx-autoapi ; extra == 'docs'
+  - pydata-sphinx-theme ; extra == 'docs'
+  - sphinx-design ; extra == 'docs'
+  - sphinx-copybutton ; extra == 'docs'
+  - nbsphinx ; extra == 'docs'
+  - ipython-pygments-lexers ; extra == 'docs'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
   name: flowermd
