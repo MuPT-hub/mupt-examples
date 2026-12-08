@@ -7,19 +7,28 @@
 #   pixi run test                        # all notebook tests, each group in its own environment
 #   pixi run test-workflows              # workflow notebook tests only
 #
-# Platforms: Linux (incl. WSL) and macOS on Apple silicon; GPU environments are Linux-only.
-# Needs pixi >= 0.84 (`pixi self-update`).
+# Platforms: Linux (incl. WSL) and macOS (Apple silicon and Intel); GPU environments are Linux-only.
+# See the platform notes below for what is unsupported and why.
+# Needs pixi >= 0.82.1 (`pixi self-update`); older versions reject this lockfile (tested 2026-12-08).
+# Developers: install with `pixi install --locked` (or set PIXI_LOCKED=true) so pixi.lock doesn't churn.
 #
 # Environments: default (everything), representation, workflows, workflows-hoomd5,
 # workflows-hoomd5-gpu-cuda11, workflows-hoomd5-gpu-cuda12, legacy (pre-refactor MuPT, for legacy/)
 
 [workspace]
 name = "mupt-examples"
-requires-pixi = ">=0.84"
+requires-pixi = ">=0.82.1"
 channels = ["conda-forge"]
+# Platform notes (checked 2026-12-08 by test-solving the environments against conda-forge):
+#   linux-aarch64: no conda-forge builds of hoomd or fresnel
+#   win-64:        no conda-forge build of hoomd; Windows users run the Linux environments in WSL
+#   osx-64:        supported (added 2026-12-08; solves, not yet run on an Intel Mac)
+# TODO: re-check these from time to time (e.g. `pixi search -p linux-aarch64 hoomd`) and add
+# platforms to the `cpu` feature once their packages exist.
 platforms = [
   "linux-64",
   "osx-arm64",
+  "osx-64",
   # NVIDIA GPU builds of HOOMD 5.2 (see the workflows-hoomd5-gpu-* environments)
   { name = "linux-64-cuda11", platform = "linux-64", cuda = "11.8" },
   { name = "linux-64-cuda12", platform = "linux-64", cuda = "12.6" },
@@ -47,13 +56,13 @@ matplotlib = "*"
 # Refactored MuPT API (open PR stack, top branch incl. mupt#166).
 # Switch to the release tag once the stack merges into main.
 mupt = { git = "https://github.com/MuPT-hub/mupt.git", branch = "interfaces-mbuild-positions" }
+# mupt = { path = "../mupt", editable = true }  # for a local editable build
 
 [tasks]
 lab = { cmd = "jupyter lab", description = "Start JupyterLab in this environment" }
 install-kernel = { cmd = "python -m ipykernel install --user --name mupt-examples-$PIXI_ENVIRONMENT_NAME --display-name \"MuPT examples ($PIXI_ENVIRONMENT_NAME)\"", description = "Register this environment as a Jupyter kernel" }
-# Notebook tests: each group runs in the environment it needs (`pixi run test` runs all of them)
-test-workflows = { cmd = "bash notebook_tests.sh", cwd = "workflows", description = "Workflow notebooks (run in default, workflows or workflows-hoomd5*)" }
-test-representation = { cmd = "bash notebook_tests.sh && cd ../interfaces && bash notebook_tests.sh", cwd = "representation", description = "Representation + interfaces notebooks (not yet ported to the refactored API: expected to fail)" }
+# Notebook tests: each group's task lives on the feature it needs (see below), so it only
+# runs in a compatible environment. `pixi run test` runs every group in its own environment.
 test = { depends-on = [
   { task = "test-workflows", environment = "default" },
   { task = "test-legacy", environment = "legacy" },
@@ -62,12 +71,21 @@ test = { depends-on = [
 
 # ---------------------------------------------------------------- features
 
-[feature.representation]
-platforms = ["linux-64", "osx-arm64"]
+# CPU platforms. Every environment except the GPU ones includes this feature; the GPU
+# environments get their CUDA platforms from the cuda11/cuda12 features instead.
+[feature.cpu]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[feature.representation.tasks]
+# Runs both batches even if the first fails; fails if either does
+test-representation = { cmd = "bash -c 'rc=0; (cd representation && bash notebook_tests.sh) || rc=1; (cd interfaces && bash notebook_tests.sh) || rc=1; exit $rc'", description = "Representation + interfaces notebooks (not yet ported to the refactored API: expected to fail)" }
 
 [feature.representation.dependencies]
 ipympl = "*"
 pygraphviz = "*"
+
+[feature.workflows.tasks]
+test-workflows = { cmd = "bash notebook_tests.sh", cwd = "workflows", description = "Workflow notebooks (run in default, workflows or workflows-hoomd5*)" }
 
 [feature.workflows.dependencies]
 # flowerMD and its simulation stack (HOOMD + MoSDeF); HOOMD itself comes from
@@ -94,23 +112,14 @@ mdanalysis = "*"
 # flowerMD is not on PyPI; install from main (includes AA-DPD, cmelab/flowerMD#273)
 flowermd = { git = "https://github.com/cmelab/flowerMD.git", branch = "main" }
 
-[feature.viz]
-platforms = ["linux-64", "osx-arm64"]
-
 [feature.viz.dependencies]
 nglview = "*"
 mdtraj = "*"
-
-[feature.hoomd-latest]
-platforms = ["linux-64", "osx-arm64"]
 
 [feature.hoomd-latest.dependencies]
 hoomd = ">=5.0,!=5.3.0"
 
 # HOOMD 5.2 (CPU build), for checking results against older HOOMD
-[feature.hoomd5-cpu]
-platforms = ["linux-64", "osx-arm64"]
-
 [feature.hoomd5-cpu.dependencies]
 hoomd = { version = "5.2.*", build = "cpu*" }
 
@@ -132,9 +141,6 @@ hoomd = { version = "5.2.*", build = "gpu*" }
 cuda-version = "12.*"
 
 # Pre-refactor MuPT for the notebooks in legacy/
-[feature.legacy]
-platforms = ["linux-64", "osx-arm64"]
-
 [feature.legacy.dependencies]
 python = ">=3.12,<3.14"
 pip = "*"
@@ -178,10 +184,10 @@ mupt = { git = "https://github.com/MuPT-hub/mupt.git", rev = "940ce4a815a6912601
 # ---------------------------------------------------------------- environments
 
 [environments]
-default = { features = ["representation", "workflows", "hoomd-latest", "viz"], solve-group = "latest" }
-representation = { features = ["representation"], solve-group = "latest" }
-workflows = { features = ["workflows", "hoomd-latest"], solve-group = "latest" }
-workflows-hoomd5 = { features = ["workflows", "hoomd5-cpu"] }
+default = { features = ["cpu", "representation", "workflows", "hoomd-latest", "viz"], solve-group = "latest" }
+representation = { features = ["cpu", "representation"], solve-group = "latest" }
+workflows = { features = ["cpu", "workflows", "hoomd-latest"], solve-group = "latest" }
+workflows-hoomd5 = { features = ["cpu", "workflows", "hoomd5-cpu"] }
 workflows-hoomd5-gpu-cuda11 = { features = ["workflows", "cuda11"] }
 workflows-hoomd5-gpu-cuda12 = { features = ["workflows", "cuda12"] }
-legacy = { features = ["legacy"], no-default-feature = true }
+legacy = { features = ["cpu", "legacy"], no-default-feature = true }

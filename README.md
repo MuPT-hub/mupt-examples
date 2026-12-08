@@ -15,13 +15,13 @@ cd mupt-examples
 
 ### Option A: pixi
 
-[pixi](https://pixi.sh) creates the environment inside the repo and pins exact versions in `pixi.lock`, so everyone runs the same thing. The pixi environments support Linux, macOS on Apple silicon, and Windows through [WSL](https://learn.microsoft.com/windows/wsl/install). Install pixi once:
+[pixi](https://pixi.sh) creates the environment inside the repo and pins exact versions in `pixi.lock`, so everyone runs the same thing. The pixi environments support Linux, macOS (Apple silicon and Intel), and Windows through [WSL](https://learn.microsoft.com/windows/wsl/install). Linux on ARM and native Windows are blocked by missing conda-forge packages (see the platform notes in `pixi.toml`). Install pixi once:
 
 ```sh
 curl -fsSL https://pixi.sh/install.sh | sh    # then open a new terminal
 ```
 
-Already have pixi? It needs version 0.84 or newer (`pixi --version`); update with `pixi self-update`.
+Already have pixi? It needs version 0.82.1 or newer (`pixi --version`); update with `pixi self-update`.
 
 Then start JupyterLab. The first run creates the environment (a few minutes); later runs start right away:
 
@@ -124,3 +124,15 @@ Each group of notebooks runs in the environment it needs:
 With conda, run `bash notebook_tests.sh` inside a folder, in the matching environment from `conda-envs/`.
 
 `notebook_tests_master.sh` is the batch MuPT's own CI runs (`representation/`, `interfaces/`, `legacy/`). It leaves out `workflows/` only because MuPT's CI environment doesn't have flowerMD and HOOMD.
+
+`test-representation` runs both the `representation/` and `interfaces/` batches and fails if either one fails. Each test task only exists in the environments that can run it, so `pixi run -e legacy test-workflows` errors out instead of running in the wrong environment.
+
+### For developers
+
+Install with `--locked` so pixi uses `pixi.lock` exactly as committed and doesn't rewrite it:
+
+```bash
+pixi install --locked          # or: export PIXI_LOCKED=true
+```
+
+Only update the lockfile on purpose (`pixi lock` or `pixi update <package>`), and commit it in its own commit. To test against a local MuPT checkout, swap the commented `mupt` line in `pixi.toml` for the editable one.
