@@ -474,8 +474,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/widgetsnbextension-4.0.16-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -856,8 +856,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-ha1762fc_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#3dbcbaf4e93801bb106a389b64f4e2be9c28ff1d
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#1ee1f0cefa7a049cf24fef5fcc4e1a82566cc1a7
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -1238,8 +1238,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
   legacy:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2661,7 +2661,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/widgetsnbextension-4.0.16-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -2912,7 +2912,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zeromq-4.3.5-h5dbc3f3_12.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#3dbcbaf4e93801bb106a389b64f4e2be9c28ff1d
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -3164,7 +3164,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zeromq-4.3.5-h6eb0046_12.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
   workflows:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -3580,8 +3580,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -3939,8 +3939,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-ha1762fc_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#3dbcbaf4e93801bb106a389b64f4e2be9c28ff1d
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#1ee1f0cefa7a049cf24fef5fcc4e1a82566cc1a7
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -4298,8 +4298,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
   workflows-hoomd5:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -4715,8 +4715,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -5074,8 +5074,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-ha1762fc_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#3dbcbaf4e93801bb106a389b64f4e2be9c28ff1d
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#1ee1f0cefa7a049cf24fef5fcc4e1a82566cc1a7
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -5433,8 +5433,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
   workflows-hoomd5-gpu-cuda11:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -5851,8 +5851,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
   workflows-hoomd5-gpu-cuda12:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -6294,8 +6294,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xmltodict-1.0.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+      - pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
+      - pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -22216,37 +22216,9 @@ packages:
     - zstd >=1.5.7,<1.6.0a0
   size: 433687
   timestamp: 1786599629846
-- pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#3dbcbaf4e93801bb106a389b64f4e2be9c28ff1d
+- pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#ce6e2e9f272e41e83da55040ad16f1194438b80c
   name: mupt
-  version: 0.1.3a1.dev0+673.g3dbcbaf
-  requires_dist:
-  - rich
-  - numpy>=2.0
-  - scipy>=1.16.0
-  - sympy
-  - anytree
-  - networkx
-  - rdkit
-  - periodictable
-  - matplotlib ; extra == 'interactive'
-  - jupyterlab ; extra == 'interactive'
-  - ipympl ; extra == 'interactive'
-  - pygraphviz ; extra == 'interactive'
-  - pytest>=6.1.2 ; extra == 'test'
-  - pytest-cov ; extra == 'test'
-  - codecov ; extra == 'test'
-  - nbval ; extra == 'test'
-  - sphinx ; extra == 'docs'
-  - sphinx-autoapi ; extra == 'docs'
-  - pydata-sphinx-theme ; extra == 'docs'
-  - sphinx-design ; extra == 'docs'
-  - sphinx-copybutton ; extra == 'docs'
-  - nbsphinx ; extra == 'docs'
-  - ipython-pygments-lexers ; extra == 'docs'
-  requires_python: '>=3.12'
-- pypi: git+https://github.com/MuPT-hub/mupt.git?branch=interfaces-mbuild-positions#778641a88ae3f56709aa36b8e7641183c7214882
-  name: mupt
-  version: 0.1.3a1.dev0+647.g778641a
+  version: 0.1.3a1.dev0+674.gce6e2e9
   requires_dist:
   - rich
   - numpy>=2.0
@@ -22300,11 +22272,7 @@ packages:
   - nbsphinx ; extra == 'docs'
   - ipython-pygments-lexers ; extra == 'docs'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#1ee1f0cefa7a049cf24fef5fcc4e1a82566cc1a7
-  name: flowermd
-  version: 1.7.0
-  requires_python: '>=3.11'
-- pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#31b106831f35decf28bdb5f1292be40d10c6b9ab
+- pypi: git+https://github.com/cmelab/flowerMD.git?branch=main#8dc50120770f497d34407a39670b83cd3cc1598b
   name: flowermd
   version: 1.7.0
   requires_python: '>=3.11'
