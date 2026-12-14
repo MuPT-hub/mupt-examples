@@ -22,7 +22,7 @@ channels = ["conda-forge"]
 # Platform notes (checked 2026-12-08 by test-solving the environments against conda-forge):
 #   linux-aarch64: no conda-forge builds of hoomd or fresnel
 #   win-64:        no conda-forge build of hoomd; Windows users run the Linux environments in WSL
-#   osx-64:        supported (added 2026-12-08; solves, not yet run on an Intel Mac)
+#   osx-64:        untested; supported in principle
 # TODO: re-check these from time to time (e.g. `pixi search -p linux-aarch64 hoomd`) and add
 # platforms to the `cpu` feature once their packages exist.
 platforms = [
