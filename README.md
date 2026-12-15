@@ -1,64 +1,138 @@
 # mupt-examples
 
+Example notebooks for [MuPT](https://github.com/MuPT-hub/mupt), the multiscale polymer toolkit.
+
+> These notebooks use MuPT's **refactored API**, which is still in review on the [MuPT PR stack](https://github.com/MuPT-hub/mupt/pulls) (#141 through #166). Environments pin the top branch of that stack until it is released. Notebooks for the pre-refactor API are in [`legacy/`](./legacy).
+
 ## Installation
-To obtain a copy of these examples, clone this repo and navigate into it, via:
+
+Clone the examples, then set up an environment with **pixi** (fastest) or **conda/mamba**. Both give the same packages.
+
 ```sh
-git clone https://github.com/MuPT-hub/mupt-examples # this repo
+git clone https://github.com/MuPT-hub/mupt-examples
 cd mupt-examples
 ```
-Create the demo environment and start JupyterLab with [Mamba](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html):
+
+### Option A: pixi
+
+[pixi](https://pixi.sh) creates the environment inside the repo and pins exact versions in `pixi.lock`, so everyone runs the same thing. The pixi environments support Linux, macOS (Apple silicon and Intel), and Windows through [WSL](https://learn.microsoft.com/windows/wsl/install). Linux on ARM and native Windows are blocked by missing conda-forge packages (see the platform notes in `pixi.toml`). Install pixi once:
+
 ```sh
-mamba env create -f conda-envs/mupt-demo-env.yml
-mamba activate mupt-demo-env
+curl -fsSL https://pixi.sh/install.sh | sh    # then open a new terminal
+```
+
+Already have pixi? It needs version 0.82.1 or newer (`pixi --version`); update with `pixi self-update`.
+
+Then start JupyterLab. The first run creates the environment (a few minutes); later runs start right away:
+
+```sh
+pixi run lab
+```
+
+That's it: notebooks open with every package available. To use one of the smaller environments instead, add `-e <name>`:
+
+```sh
+pixi run -e workflows lab
+```
+
+**Using VS Code or a JupyterLab you already have?** Register the environment as a Jupyter kernel once, then pick "MuPT examples (default)" from the kernel menu:
+
+```sh
+pixi run install-kernel                # or: pixi run -e workflows install-kernel
+```
+
+### Option B: conda / mamba
+
+```sh
+mamba env create -f conda-envs/mupt-examples.yml
+mamba activate mupt-examples
 jupyter lab
 ```
 
-The environment installs the supported MuPT release and the dependencies required by the demo notebooks.
+To use the environment from VS Code or another Jupyter install: `python -m ipykernel install --user --name mupt-examples` (with the environment active).
 
-## Index of examples
+### Environments
 
-### End-to-End workflow examples (quickstart):
-1. [Building a dense polymer melt](./examples_system/1_Building_Dense_Polymer_Melts.ipynb)
-Allows a user to provide various monomer SMILES, DOP, statistical distribution of monomers, and a density to construct initial coordinates for a dense polymer melt. 
-2. [Simulate the melt](./examples_system/2_Simulating_Dense_Polymer_Melts.ipynb)
-Showcases how one can take the system constructed in notebook 1 and assign force field parameters via OpenFF Interchange, export to OpenMM|GROMACS|LAMMPS, and demo a short OpenMM simulation, with optional analysis via MDAnalysis.
+| pixi (`-e <name>`) | conda file | Use it for | Includes |
+|---|---|---|---|
+| `default` | [`mupt-examples.yml`](./conda-envs/mupt-examples.yml) | everything except `legacy/` | all of the below |
+| `representation` | [`representation.yml`](./conda-envs/representation.yml) | `representation/`, `interfaces/` | MuPT, RDKit, plotting |
+| `workflows` | [`workflows.yml`](./conda-envs/workflows.yml) | `workflows/` | + flowerMD, HOOMD, mBuild/GMSO, OpenFF, OpenMM, MDAnalysis |
+| `workflows-hoomd5`, `workflows-hoomd5-gpu-cuda11`, `workflows-hoomd5-gpu-cuda12` | | `workflows/` on HOOMD 5.2 (see below) | as `workflows` |
+| `legacy` | [`legacy.yml`](./conda-envs/legacy.yml) | `legacy/` | MuPT `main` before the refactor (940ce4a8) |
 
-### System building examples (high-level):
-0. [Simple peptide example](./examples_system/hierarchy_on_peptides.ipynb)  
-Assembles a MuPT representation component hierarchy for a peptide generated from your choice of FASTA string  
-Depicts the topological and hierarchical organization of parts in a colorful graphic with 2D coordinates
-1. [Backmapped chain/melt building](./examples_system/ellipsoidal_chain_placement.ipynb)  
-Shows how to perform a backmapping-like build procedure to go from nothing to an MD starting structure using MuPT tools  
-Allows specification of arbitrary homopolymer or copolymer chemistry, number of chains, and distribution of chain length  
-2. [Parameterization, export, and MD simulations with OpenFF](./examples_system/mdfiles_with_openff.ipynb)  
-Shows how to use the OpenFF toolkit to parameterize and export MD input files from a MuPT-build starting structure (obtained from the previous demo)  
-Concludes by running a short MD simulation in OpenMM
-### MuPT Representation components tutorials (low-level):
-0. ["Molecule from scratch" - bare basics](./examples_repr/mol_from_scratch_basic.ipynb)  
-Shows how to initialize a basic "bond graph" hierarchy with no coordinates
-1. ["Molecule from scratch" - advanced usage](./examples_repr/mol_from_scratch_advanced.ipynb)  
-"Kitchen sink" tutorial of how to build a molecule fragment with complete hierarchical info using nothing but MuPT representation components  
-Generates physically-plausible coordinates and topology using no force fields or external coordinate embedding algorithms (just basic knowledge of point groups)  
-and shows how one can leverage the concurrent, arbitrary resolutions structure of the representation to organize initialization around chemically-meaningful motifs   
-2. [Molecule from SMILES/RDKit](./examples_repr/mupt_primitives_rdkit.ipynb)  
-Shows how to instantiate MuPT representation hierarchies from RDKit Mols and SMILES string
-3. [Rigid body shapes](./examples_repr/mupt_shapes.ipynb)  
-Shows off that different kinds of shapes that MuPT Primitive objects can take on (PointClouds, Spheres, Ellipsoids, and Rods)  
-4. [Inter-body spatial alignment](./examples_repr/connector_alignment.ipynb)
-Generates animated trajectories which illustrate the different kinds of inter-body alignment operations MuPT uses to spatially align all MuPT representation components
+### Older GPUs: HOOMD 5.2
 
-<!-- ## DPD notebooks:
-The DPD notebooks are meant to demonstrate a system initialization workflow of polymer various systems and configuration routines. These configurations are relaxed using a HOOMD simulation with DPD forces. A list of the notebooks and their descriptions:
-+ DPD_init.ipynb: initializes a polymer system using a random walk and relaxes the system using DPD forces.
-+ DPD_init_ell.ipynb: initializes a random configuration of ellipsoid chains, based on the flowerMD ellipsoid model, and relaxes the system using DPD forces.
-+ DPD_init_mbuild.ipynb: initializes a polymer system using an mbuild2.0 random walk and relaxes the system using DPD forces.
+The default environments use the latest HOOMD. If your GPU or NVIDIA driver is too old for it, use HOOMD 5.2. Check which CUDA version your driver supports with `nvidia-smi` (top right, "CUDA Version"), then:
 
-Environment for  DPD_init.ipynb can be installed with `dpd-env.yml` or with:
+| Your driver supports | Run |
+|---|---|
+| CUDA 11.8 – 12.5 | `pixi run -e workflows-hoomd5-gpu-cuda11 lab` |
+| CUDA 12.6 or newer | `pixi run -e workflows-hoomd5-gpu-cuda12 lab` |
+| no NVIDIA GPU | `pixi run -e workflows-hoomd5 lab` (CPU build) |
 
+GPU builds are Linux-only; WSL supports NVIDIA GPUs, so Windows users can run them there.
+
+**On a cluster:** pixi picks the CUDA version from the machine it runs on. If you install on a login node (CUDA 11.8, say) for GPU nodes that have a newer driver, tell pixi the GPU nodes' version first, e.g. `export CONDA_OVERRIDE_CUDA=12.6`.
+
+## Index
+
+Status is against the refactored API. "Docs" is the proposed [Diátaxis](https://diataxis.fr) category for the MuPT documentation site ([MuPT-hub/mupt#105](https://github.com/MuPT-hub/mupt/issues/105)).
+
+### Workflows: end to end, from SMILES to MD input files
+
+| Notebook | What it shows | Status | Docs |
+|---|---|---|---|
+| [`01_pe_all_atom_dpd`](./workflows/01_pe_all_atom_dpd.ipynb) | polyethylene melt: MuPT → mBuild → flowerMD AA-DPD → back onto MuPT → PDB + GROMACS/LAMMPS/OpenMM inputs (OpenFF Interchange) | ✅ runs | Tutorial |
+| [`02_ps_all_atom_openmm`](./workflows/02_ps_all_atom_openmm.ipynb) | isotactic polystyrene melt (10 chains × 20): same pipeline with stereocenters kept through AA-DPD, then OpenFF Sage + a short OpenMM run | ✅ runs | Tutorial |
+| [`03_paam_cg_dpd`](./workflows/03_paam_cg_dpd.ipynb) | coarse-grained polyacrylamide (5 chains × 20 beads): one bead per repeat unit, flowerMD bead-spring DPD, back onto MuPT, CG PDB + HOOMD gsd | ✅ runs | Tutorial |
+
+### Representation: how MuPT describes molecules
+
+| Notebook | What it shows | Status | Docs |
+|---|---|---|---|
+| [`01_hierarchy_basics`](./representation/01_hierarchy_basics.ipynb) | building a bond-graph hierarchy with no coordinates | needs port (`visualize_topology` removed) | Tutorial |
+| [`02_hierarchy_advanced`](./representation/02_hierarchy_advanced.ipynb) | "kitchen sink": a fragment with full hierarchy and coordinates from point groups | needs port; likely replaced by simpler examples | Not in docs |
+| [`03_shapes`](./representation/03_shapes.ipynb) | rigid-body shapes: point clouds, spheres, ellipsoids, rods | imports OK, not re-run | How-To |
+| [`04_connector_alignment`](./representation/04_connector_alignment.ipynb) | animations of the alignment operations between bodies | imports OK, not re-run | How-To |
+
+### Interfaces: getting molecules in and out of MuPT
+
+| Notebook | What it shows | Status | Docs |
+|---|---|---|---|
+| [`01_rdkit`](./interfaces/01_rdkit.ipynb) | MuPT hierarchies from RDKit molecules and SMILES | needs port (`visualize_topology` removed) | How-To |
+
+### Analysis
+
+Planned: analysis examples moving over from [mupt-analysis](https://github.com/MuPT-hub/mupt-analysis) ([#22](https://github.com/MuPT-hub/mupt-examples/issues/22)).
+
+### Legacy (pre-refactor MuPT)
+
+Kept unchanged while we decide where each one belongs; see [`legacy/README.md`](./legacy/README.md). Not part of the docs site for now.
+
+## Testing
+
+Each group of notebooks runs in the environment it needs:
+
+| Command | Notebooks | Environment |
+|---|---|---|
+| `pixi run test` | all of the below, each group in its own environment | (set per task) |
+| `pixi run test-workflows` | `workflows/` | `default` (or `-e workflows`, `-e workflows-hoomd5`, …) |
+| `pixi run -e legacy test-legacy` | `legacy/` | `legacy` (pre-refactor MuPT) |
+| `pixi run -e representation test-representation` | `representation/`, `interfaces/` | `representation`; **expected to fail** until these notebooks are ported to the refactored API |
+
+With conda, run `bash notebook_tests.sh` inside a folder, in the matching environment from `conda-envs/`.
+
+`notebook_tests_master.sh` is the batch MuPT's own CI runs (`representation/`, `interfaces/`, `legacy/`). It leaves out `workflows/` only because MuPT's CI environment doesn't have flowerMD and HOOMD.
+
+`test-representation` runs both the `representation/` and `interfaces/` batches and fails if either one fails. Each test task only exists in the environments that can run it, so `pixi run -e legacy test-workflows` errors out instead of running in the wrong environment.
+
+### For developers
+
+Install with `--locked` so pixi uses `pixi.lock` exactly as committed and doesn't rewrite it:
+
+```bash
+pixi install --locked          # or: export PIXI_LOCKED=true
 ```
-conda create -n mupt-init -c conda-forge matplotlib scipy gsd freud hoomd fresnel jupyter
-```
 
-As of Aug 1 2025 DPD_init_ell.ipynb requires a developer install of [flowerMD](https://github.com/cmelab/flowermd)
-
-As of Sep 25 2025 DPD_init_mbuild.ipynb requires a developer install of [mbuild](https://github.com/mosdef-hub/mbuild) `gh pr checkout 1261` -->
+Only update the lockfile on purpose (`pixi lock` or `pixi update <package>`), and commit it in its own commit. To test against a local MuPT checkout, swap the commented `mupt` line in `pixi.toml` for the editable one.
