@@ -11,6 +11,7 @@ dependencies:
   # Linting and formatting
   - ruff
   - pre-commit
+  - nbstripout
 
   # Unit testing
   - pytest
