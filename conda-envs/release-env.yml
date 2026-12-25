@@ -14,6 +14,10 @@ dependencies:
   - codecov
   - nbval
 
+  # Notebook hygiene (strips outputs on commit; see .gitattributes)
+  - nbstripout
+  - pre-commit
+
   # Mathematics and scientific computing
   # - numpy>=2.0
   - numpy
@@ -37,6 +41,8 @@ dependencies:
   ## OpenFF
   - openff-toolkit>=0.18
   - openff-interchange>=0.5
+  - openff-nagl
+  - pytorch=*=cpu* # CPU inference is sufficient for OpenFF NAGL charge models
   - openff-nagl-models
 
   ## HOOMD
